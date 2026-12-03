@@ -16,6 +16,7 @@ const t = useTranslations(locale);
 const items: { id: string; key: UiKey; icon: `ms:${string}` }[] = [
   { id: 'about', key: 'nav.about', icon: 'ms:person-outline-rounded' },
   { id: 'experience', key: 'nav.experience', icon: 'ms:work-outline-rounded' },
+  { id: 'projects', key: 'nav.projects', icon: 'ms:lightbulb-outline-rounded' },
   { id: 'education', key: 'nav.education', icon: 'ms:school-outline-rounded' },
   { id: 'skills', key: 'nav.skills', icon: 'ms:code-rounded' },
   { id: 'music', key: 'nav.music', icon: 'ms:music-note-rounded' },
@@ -281,15 +282,34 @@ const mark = shapePath('cookie', 100, 0);
     }
   }
 
-  /* Narrow phones: everything (6 sections, EN/IT, theme) still fits in one bar */
+  /* Narrow phones: everything (7 sections, EN/IT, theme) still fits in one bar */
   @media (max-width: 400px) {
     .items a {
-      padding-inline: 6px;
+      padding-inline: 4px;
     }
 
     .lang a {
-      min-width: 36px;
-      padding-inline: 6px;
+      min-width: 32px;
+      padding-inline: 4px;
+    }
+  }
+
+  @media (max-width: 350px) {
+    .toolbar {
+      gap: 2px;
+      padding: 4px;
+    }
+
+    .items a {
+      padding-inline: 2px;
+    }
+
+    .lang {
+      padding-inline-start: 0;
+    }
+
+    .lang a {
+      min-width: 30px;
     }
   }
 </style>
