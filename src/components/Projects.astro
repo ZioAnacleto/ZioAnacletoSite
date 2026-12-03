@@ -1,0 +1,180 @@
+---
+import Icon from './Icon.astro';
+import { personalProjects } from '@/data/profile';
+import type { Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { formatYearMonth } from '@/lib/format';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<section id="projects" class="projects" data-section aria-labelledby="projects-title">
+  <div class="container">
+    <h2 id="projects-title" class="title" data-weight-in>
+      {t('projects.title')}
+    </h2>
+    <p class="intro">{t('projects.intro')}</p>
+
+    <ul role="list" class="grid">
+      {personalProjects.map((project) => (
+        <li>
+          <article class="card" aria-labelledby={`project-${project.id}`}>
+            <p class="period">
+              <time datetime={project.start}>{formatYearMonth(project.start, locale)}</time>
+              {' – '}
+              {project.end ? (
+                <time datetime={project.end}>{formatYearMonth(project.end, locale)}</time>
+              ) : (
+                t('experience.present')
+              )}
+            </p>
+            <h3 id={`project-${project.id}`}>{project.title[locale]}</h3>
+            <p class="client">{project.client[locale]}</p>
+            <ul role="list" class="tags">
+              {project.tags.map((tag) => (
+                <li>{tag}</li>
+              ))}
+            </ul>
+            <p class="summary">{project.summary[locale]}</p>
+            <ul role="list" class="wins">
+              {project.highlights[locale].map((h) => (
+                <li>
+                  <Icon name="ms:check-rounded" size={20} />
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .projects {
+    margin: var(--space-3);
+    padding-block: var(--space-9);
+    border-radius: var(--corner-2xl);
+    background: color-mix(in oklab, var(--primary-container) 45%, var(--surface));
+  }
+
+  .title {
+    font-size: var(--display-l);
+    letter-spacing: -0.035em;
+    --wght-final: 820;
+    font-variation-settings: 'wght' 820;
+  }
+
+  .intro {
+    max-width: 58ch;
+    margin-block-start: var(--space-4);
+    font-size: var(--title-m);
+    color: var(--on-surface-variant);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-3);
+    margin-block-start: var(--space-7);
+  }
+
+  .grid > li {
+    display: grid;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-6);
+    border-radius: var(--corner-xl);
+    background: var(--surface-container-lowest);
+    transition: border-radius var(--spring-slow-spatial-dur, 900ms) var(--spring-slow-spatial, ease);
+  }
+
+  .card:hover {
+    border-radius: var(--corner-2xl);
+  }
+
+  .period {
+    align-self: flex-start;
+    padding: 4px var(--space-3);
+    border-radius: var(--corner-s);
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+    font-size: var(--label-l);
+    font-variation-settings: 'wght' 620;
+    font-variant-numeric: tabular-nums;
+  }
+
+  h3 {
+    margin-block-start: var(--space-4);
+    font-size: var(--headline);
+    letter-spacing: -0.015em;
+    font-variation-settings: 'wght' 720;
+  }
+
+  .client {
+    margin-block-start: var(--space-2);
+    font-size: var(--title-m);
+    font-variation-settings: 'wght' 520;
+    color: var(--primary);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-block-start: var(--space-4);
+  }
+
+  .tags li {
+    padding: 6px var(--space-3);
+    border-radius: var(--corner-s);
+    background: var(--secondary-container);
+    color: var(--on-secondary-container);
+    font-size: var(--label-m);
+    font-variation-settings: 'wght' 600;
+  }
+
+  .summary {
+    margin-block-start: var(--space-5);
+    color: var(--on-surface-variant);
+  }
+
+  .wins {
+    display: grid;
+    gap: var(--space-2);
+    margin-block-start: var(--space-5);
+  }
+
+  .wins li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-3);
+    align-items: start;
+  }
+
+  .wins :global(.icon) {
+    margin-block-start: 3px;
+    color: var(--primary);
+  }
+
+  @media (max-width: 720px) {
+    .projects {
+      margin: var(--space-2);
+      padding-block: var(--space-8);
+      border-radius: var(--corner-xl-plus);
+    }
+
+    .card {
+      padding: var(--space-5);
+    }
+  }
+</style>

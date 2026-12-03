@@ -13,6 +13,7 @@ const strings = {
   'nav.label': { en: 'Sections', it: 'Sezioni' },
   'nav.about': { en: 'About', it: 'Profilo' },
   'nav.experience': { en: 'Work', it: 'Lavoro' },
+  'nav.projects': { en: 'Projects', it: 'Progetti' },
   'nav.education': { en: 'Studies', it: 'Studi' },
   'nav.skills': { en: 'Skills', it: 'Competenze' },
   'nav.music': { en: 'Music', it: 'Musica' },
@@ -55,6 +56,12 @@ const strings = {
   'experience.achievements': { en: 'Key achievements', it: 'Risultati principali' },
   'experience.present': { en: 'Present', it: 'Oggi' },
   'experience.for': { en: 'for', it: 'per' },
+
+  'projects.title': { en: 'Personal projects', it: 'Progetti personali' },
+  'projects.intro': {
+    en: 'Things I build on my own time, for people and groups close to me.',
+    it: 'Quello che costruisco nel tempo libero, per persone e realtà a cui sono vicino.',
+  },
 
   'education.title': { en: 'Studies', it: 'Studi' },
   'education.grade': { en: 'Grade', it: 'Voto' },

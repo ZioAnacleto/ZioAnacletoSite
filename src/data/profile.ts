@@ -31,6 +31,19 @@ export interface Project {
   tags: string[];
 }
 
+/** A project built on my own time, outside any employer. */
+export interface PersonalProject {
+  id: string;
+  title: Localized;
+  /** Who it is for, one short line. */
+  client: Localized;
+  start: YearMonth;
+  end: YearMonth | null;
+  summary: Localized;
+  highlights: Localized<string[]>;
+  tags: string[];
+}
+
 export interface Education {
   id: string;
   discipline: 'code' | 'music';
@@ -245,6 +258,84 @@ export const experiences: Experience[] = [
       ],
     },
     products: ['Retail POS', 'Bluetooth'],
+  },
+];
+
+export const personalProjects: PersonalProject[] = [
+  {
+    id: 'wedding',
+    title: { en: 'Wedding website', it: 'Sito per un matrimonio' },
+    client: { en: 'A couple from Genoa', it: 'Una coppia genovese' },
+    start: '2026-09',
+    end: null,
+    summary: {
+      en: 'Bilingual one-page site for a couple’s wedding, built around their own illustrations: the day’s programme, venues, travel details and an RSVP form for the guests.',
+      it: 'Sito one-page bilingue per il matrimonio di una coppia, costruito attorno ai loro disegni: programma della giornata, luoghi, indicazioni per arrivare e un modulo RSVP per gli invitati.',
+    },
+    highlights: {
+      en: [
+        'Italian and English, with a typed dictionary that fails the build if a translation is missing',
+        'RSVP replies collected straight into a Google Sheet via Apps Script',
+        'The couple’s drawings optimised to AVIF and WebP at build time',
+      ],
+      it: [
+        'Italiano e inglese, con dizionari tipizzati: la build fallisce se manca una traduzione',
+        'Risposte RSVP raccolte direttamente in un Google Sheet tramite Apps Script',
+        'I disegni degli sposi ottimizzati in AVIF e WebP in fase di build',
+      ],
+    },
+    tags: ['Astro', 'TypeScript', 'Google Apps Script'],
+  },
+  {
+    id: 'voxvault',
+    title: { en: 'Operations dashboard for a choir', it: 'Dashboard operativa per un coro' },
+    client: {
+      en: 'Vox Viva choir association, Turin',
+      it: 'Associazione del coro Vox Viva, Torino',
+    },
+    start: '2026-09',
+    end: null,
+    summary: {
+      en: 'Dashboard for the board of the Vox Viva choir, a non-profit (Third Sector) association: bookkeeping, member records, concert contacts and the day-to-day running of the association, in one place instead of scattered across sheets and chats.',
+      it: 'Dashboard per il direttivo del coro Vox Viva, associazione del Terzo Settore: prima nota, anagrafica dei coristi, contatti dei concerti e gestione quotidiana dell’associazione, in un unico posto invece che sparsi tra fogli e chat.',
+    },
+    highlights: {
+      en: [
+        'Google sign-in limited to an allow-list, with secretary and admin roles',
+        'Telegram bot for rehearsal reminders, schedule changes and membership-fee nudges',
+        'Private documents and a log of every cash movement and download',
+      ],
+      it: [
+        'Accesso con Google solo per indirizzi autorizzati, con ruoli segreteria e amministratore',
+        'Bot Telegram per promemoria delle prove, variazioni di orario e solleciti delle quote',
+        'Documenti riservati e registro di ogni movimento di cassa e download',
+      ],
+    },
+    tags: ['Laravel', 'React', 'Inertia.js', 'Tailwind CSS', 'MySQL'],
+  },
+  {
+    id: 'voxstudio',
+    title: { en: 'Interactive part-learning app', it: 'Studio interattivo delle parti' },
+    client: { en: 'Vox Viva choir, Turin', it: 'Coro Vox Viva, Torino' },
+    start: '2026-09',
+    end: null,
+    summary: {
+      en: 'Web app where choir members pick a piece from the repertoire and practise it voice by voice. Conductors upload choral scores as PDFs, even scanned ones: they are recognised automatically, corrected, and played back with MIDI sounds.',
+      it: 'Web app in cui i coristi scelgono un brano del repertorio e lo studiano voce per voce. I direttori caricano gli spartiti corali in PDF, anche scansionati: vengono riconosciuti automaticamente, corretti e riprodotti con suoni MIDI.',
+    },
+    highlights: {
+      en: [
+        'Optical music recognition with Audiveris, score rendered with a cursor that follows playback',
+        'Per-voice mixer: my part highlighted, alone or muted to sing over the others',
+        'Practice tools: tempo from 40% to 150%, bar-range loops, metronome',
+      ],
+      it: [
+        'Riconoscimento ottico della musica con Audiveris, spartito a schermo con cursore che segue l’ascolto',
+        'Mixer per voce: la mia parte in evidenza, da sola o tolta per cantarci sopra',
+        'Strumenti di studio: velocità dal 40% al 150%, ripetizione di un passaggio, metronomo',
+      ],
+    },
+    tags: ['Node.js', 'Express', 'OpenSheetMusicDisplay', 'Audiveris', 'Docker'],
   },
 ];
 
