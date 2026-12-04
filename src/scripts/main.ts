@@ -5,6 +5,7 @@ import { initRhythm } from './rhythm';
 import { initCopyButtons } from './copy';
 import { initReveal } from './reveal';
 import { initThemeToggle } from './theme';
+import { initDemoPlayer } from './demo';
 
 initReveal();
 initMorphShapes();
@@ -13,3 +14,4 @@ initTimeline();
 initRhythm();
 initCopyButtons();
 initThemeToggle();
+initDemoPlayer();
