@@ -42,6 +42,15 @@ export interface PersonalProject {
   summary: Localized;
   highlights: Localized<string[]>;
   tags: string[];
+  /** Screen recordings of a demo copy with made-up data, served from /public/demos. */
+  demo?: { desktop: DemoVideo; mobile: DemoVideo; minutes: number };
+}
+
+export interface DemoVideo {
+  src: string;
+  poster: string;
+  width: number;
+  height: number;
 }
 
 export interface Education {
@@ -285,6 +294,21 @@ export const personalProjects: PersonalProject[] = [
       ],
     },
     tags: ['Astro', 'TypeScript', 'Google Apps Script'],
+    demo: {
+      desktop: {
+        src: '/demos/wedding-desktop.mp4',
+        poster: '/demos/wedding-desktop.webp',
+        width: 1280,
+        height: 800,
+      },
+      mobile: {
+        src: '/demos/wedding-mobile.mp4',
+        poster: '/demos/wedding-mobile.webp',
+        width: 540,
+        height: 1168,
+      },
+      minutes: 1,
+    },
   },
   {
     id: 'voxvault',

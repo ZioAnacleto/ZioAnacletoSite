@@ -24,6 +24,37 @@ const t = useTranslations(locale);
       {personalProjects.map((project) => (
         <li>
           <article class="card" aria-labelledby={`project-${project.id}`}>
+            {project.demo && (
+              <button
+                type="button"
+                class="demo"
+                data-demo-open
+                data-title={project.title[locale]}
+                data-desktop={project.demo.desktop.src}
+                data-desktop-poster={project.demo.desktop.poster}
+                data-mobile={project.demo.mobile.src}
+                data-mobile-poster={project.demo.mobile.poster}
+              >
+                <img
+                  src={project.demo.desktop.poster}
+                  width={project.demo.desktop.width}
+                  height={project.demo.desktop.height}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="demo-label">
+                  <span class="demo-play" aria-hidden="true">
+                    <Icon name="ms:play-arrow-rounded" size={24} />
+                  </span>
+                  <span>
+                    {t('projects.demo.watch')}
+                    <span class="sr-only">: {project.title[locale]}</span>
+                  </span>
+                  <span class="demo-time">{project.demo.minutes} min</span>
+                </span>
+              </button>
+            )}
             <p class="period">
               <time datetime={project.start}>{formatYearMonth(project.start, locale)}</time>
               {' – '}
@@ -54,6 +85,32 @@ const t = useTranslations(locale);
       ))}
     </ul>
   </div>
+
+  <dialog class="player" aria-labelledby="player-title" data-demo-dialog>
+    <div class="player-head">
+      <div>
+        <h3 id="player-title" class="player-title" data-demo-title></h3>
+        <p class="player-note">{t('projects.demo.fictional')}</p>
+      </div>
+      <button type="button" class="player-close" data-demo-close>
+        <Icon name="ms:close-rounded" size={24} />
+        <span class="sr-only">{t('projects.demo.close')}</span>
+      </button>
+    </div>
+    <div class="views" role="group" aria-label={t('projects.demo.view')}>
+      <button type="button" aria-pressed="true" data-demo-view="desktop">
+        <Icon name="ms:computer-outline-rounded" size={20} />
+        {t('projects.demo.desktop')}
+      </button>
+      <button type="button" aria-pressed="false" data-demo-view="mobile">
+        <Icon name="ms:mobile-outline-rounded" size={20} />
+        {t('projects.demo.mobile')}
+      </button>
+    </div>
+    <div class="stage" data-view="desktop">
+      <video controls playsinline muted preload="none" data-demo-video></video>
+    </div>
+  </dialog>
 </section>
 
 <style>
@@ -92,7 +149,8 @@ const t = useTranslations(locale);
   .card {
     display: flex;
     flex-direction: column;
-    padding: var(--space-6);
+    --pad: var(--space-6);
+    padding: var(--pad);
     border-radius: var(--corner-xl);
     background: var(--surface-container-lowest);
     transition: border-radius var(--spring-slow-spatial-dur, 900ms) var(--spring-slow-spatial, ease);
@@ -100,6 +158,208 @@ const t = useTranslations(locale);
 
   .card:hover {
     border-radius: var(--corner-2xl);
+  }
+
+  /* ---------- demo poster ---------- */
+  .demo {
+    position: relative;
+    display: block;
+    margin: calc(var(--space-2) - var(--pad)) calc(var(--space-2) - var(--pad)) var(--space-5);
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--corner-xl) - var(--space-2));
+    overflow: hidden;
+    background: var(--surface-container-high);
+    cursor: pointer;
+    transition: border-radius var(--spring-default-spatial-dur, 500ms)
+      var(--spring-default-spatial, ease);
+  }
+
+  .demo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    transition: scale var(--spring-slow-spatial-dur, 900ms) var(--spring-slow-spatial, ease);
+  }
+
+  .demo:hover img {
+    scale: 1.04;
+  }
+
+  .demo-label {
+    position: absolute;
+    inset-inline: var(--space-3);
+    inset-block-end: var(--space-3);
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+    border-radius: var(--corner-full);
+    background: var(--surface-container-lowest);
+    color: var(--on-surface);
+    font-size: var(--label-l);
+    font-variation-settings: 'wght' 640;
+    box-shadow: var(--elevation-3);
+  }
+
+  .demo-play {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: var(--corner-m);
+    background: var(--primary);
+    color: var(--on-primary);
+    transition: border-radius var(--spring-fast-spatial-dur, 300ms) var(--spring-fast-spatial, ease);
+  }
+
+  .demo:hover .demo-play,
+  .demo:focus-visible .demo-play {
+    border-radius: 20px;
+  }
+
+  .demo-time {
+    margin-inline-start: auto;
+    color: var(--on-surface-variant);
+    font-variant-numeric: tabular-nums;
+    font-variation-settings: 'wght' 520;
+  }
+
+  /* ---------- player dialog ---------- */
+  .player {
+    width: min(72rem, 100vw - 2 * var(--space-4));
+    max-height: calc(100dvh - 2 * var(--space-4));
+    padding: var(--space-5);
+    border: 0;
+    border-radius: var(--corner-xl);
+    background: var(--surface-container-high);
+    color: var(--on-surface);
+    box-shadow: var(--elevation-3);
+    overflow: auto;
+  }
+
+  .player[open] {
+    display: grid;
+    gap: var(--space-4);
+    animation: player-in var(--spring-default-spatial-dur, 500ms)
+      var(--spring-default-spatial, ease);
+  }
+
+  .player::backdrop {
+    background: color-mix(in oklab, var(--on-surface) 55%, transparent);
+    backdrop-filter: blur(4px);
+  }
+
+  @keyframes player-in {
+    from {
+      opacity: 0;
+      scale: 0.94;
+    }
+  }
+
+  .player-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .player-title {
+    font-size: var(--headline);
+    letter-spacing: -0.015em;
+    font-variation-settings: 'wght' 720;
+  }
+
+  .player-note {
+    margin-block-start: var(--space-1);
+    font-size: var(--body-m);
+    color: var(--on-surface-variant);
+  }
+
+  .player-close {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    flex: none;
+    border: 0;
+    border-radius: var(--corner-full);
+    background: var(--surface-container-highest);
+    color: var(--on-surface);
+    cursor: pointer;
+    transition: background-color 200ms linear;
+  }
+
+  .player-close:hover {
+    background: color-mix(in oklab, var(--on-surface) 12%, var(--surface-container-highest));
+  }
+
+  .views {
+    display: flex;
+    gap: 2px;
+  }
+
+  .views button {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding-inline: var(--space-4);
+    border: 0;
+    background: var(--surface-container-highest);
+    color: var(--on-surface);
+    font: inherit;
+    font-size: var(--label-l);
+    font-variation-settings: 'wght' 600;
+    border-radius: var(--corner-s);
+    cursor: pointer;
+    transition:
+      border-radius var(--spring-fast-spatial-dur, 300ms) var(--spring-fast-spatial, ease),
+      background-color 200ms linear;
+  }
+
+  .views button:first-child {
+    border-start-start-radius: 22px;
+    border-end-start-radius: 22px;
+  }
+
+  .views button:last-child {
+    border-start-end-radius: 22px;
+    border-end-end-radius: 22px;
+  }
+
+  .views button[aria-pressed='true'] {
+    background: var(--primary);
+    color: var(--on-primary);
+    border-radius: 22px;
+  }
+
+  .stage {
+    display: grid;
+    place-items: center;
+    min-height: 0;
+  }
+
+  .stage video {
+    display: block;
+    max-width: 100%;
+    border-radius: var(--corner-l);
+    background: var(--surface-container-highest);
+  }
+
+  .stage[data-view='desktop'] video {
+    /* as wide as fits, but never taller than the space left: no side bars */
+    width: min(100%, (100dvh - 15rem) * 1.6);
+    aspect-ratio: 16 / 10;
+  }
+
+  .stage[data-view='mobile'] video {
+    height: min(calc(100dvh - 15rem), 46rem);
+    aspect-ratio: 540 / 1168;
+    border-radius: var(--corner-xl);
   }
 
   .period {
@@ -174,7 +434,22 @@ const t = useTranslations(locale);
     }
 
     .card {
-      padding: var(--space-5);
+      --pad: var(--space-5);
+    }
+
+    .player {
+      width: calc(100vw - 2 * var(--space-2));
+      max-height: calc(100dvh - 2 * var(--space-2));
+      padding: var(--space-4);
+      border-radius: var(--corner-xl-plus);
+    }
+
+    .stage[data-view='desktop'] video {
+      width: 100%;
+    }
+
+    .stage[data-view='mobile'] video {
+      height: min(calc(100dvh - 13rem), 46rem);
     }
   }
 </style>

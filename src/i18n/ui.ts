@@ -62,6 +62,15 @@ const strings = {
     en: 'Things I build on my own time, for people and groups close to me.',
     it: 'Quello che costruisco nel tempo libero, per persone e realtà a cui sono vicino.',
   },
+  'projects.demo.watch': { en: 'Watch the demo', it: 'Guarda la demo' },
+  'projects.demo.fictional': {
+    en: 'Demo copy with made-up names, dates and places.',
+    it: 'Versione demo con nomi, date e luoghi di fantasia.',
+  },
+  'projects.demo.view': { en: 'View', it: 'Vista' },
+  'projects.demo.desktop': { en: 'Desktop', it: 'Desktop' },
+  'projects.demo.mobile': { en: 'Phone', it: 'Telefono' },
+  'projects.demo.close': { en: 'Close', it: 'Chiudi' },
 
   'education.title': { en: 'Studies', it: 'Studi' },
   'education.grade': { en: 'Grade', it: 'Voto' },
